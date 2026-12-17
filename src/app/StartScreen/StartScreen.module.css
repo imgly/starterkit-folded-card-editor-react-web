@@ -1,0 +1,250 @@
+/* The start screen: a grid of the cards, before the editor opens. */
+
+.screen {
+  --start-screen-tile: 164px;
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  overflow: auto;
+  padding: 24px 16px;
+  box-sizing: border-box;
+  background: #f0f0f3;
+  font-family:
+    Inter,
+    system-ui,
+    -apple-system,
+    sans-serif;
+}
+
+/* Two cards a row on a phone. */
+@media (max-width: 480px) {
+  .screen {
+    --start-screen-tile: 148px;
+  }
+}
+
+.content {
+  display: flex;
+  width: calc(5 * var(--start-screen-tile) + 4 * 14px + 32px);
+  max-width: 100%;
+  margin: auto;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.panel {
+  display: flex;
+  width: 100%;
+  padding: 12px 16px 16px;
+  box-sizing: border-box;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  border-radius: 16px;
+  background: #f4f4f5;
+  box-shadow:
+    0 0 2px 0 rgba(46, 46, 47, 0.25),
+    0 4px 6px -2px rgba(46, 46, 47, 0.12),
+    0 2px 2.5px -2px rgba(46, 46, 47, 0.12),
+    0 1px 1.75px -2px rgba(46, 46, 47, 0.12);
+}
+
+.title {
+  margin: 0;
+  color: #161617;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 28px;
+  letter-spacing: 0.36px;
+  text-align: center;
+}
+
+/* Five cards a row, fewer on a narrow screen; the last row is centered. */
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px 14px;
+}
+
+.card {
+  display: flex;
+  width: var(--start-screen-tile);
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+}
+
+/* The previews are 3:4 renders with their own backdrop. */
+.picture {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 8px;
+  background: #e9e9e9;
+  cursor: pointer;
+}
+
+.picture:hover {
+  outline: 1px solid rgba(76, 111, 255, 0.5);
+}
+
+.card[data-selected] .picture {
+  outline: 2px solid #4c6fff;
+}
+
+.image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* One bar per view, shown while the pointer or the focus is on the picture. */
+.bars {
+  position: absolute;
+  inset: auto 8px 4px;
+  display: flex;
+  gap: 3px;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.picture:hover .bars,
+.picture:focus-within .bars {
+  opacity: 1;
+}
+
+.bar {
+  position: relative;
+  flex: 1;
+  height: 14px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.bar::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 4px;
+  height: 2px;
+  border-radius: 1px;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.bar[aria-pressed='true']::after {
+  background: #161617;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px;
+  margin-top: 6px;
+}
+
+.name {
+  overflow: hidden;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #161617;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.name[aria-pressed='true'] {
+  color: #4c6fff;
+}
+
+.schemes {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.scheme {
+  width: 17px;
+  height: 17px;
+  padding: 2px;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+
+.scheme[aria-pressed='true'] {
+  border-color: #161617;
+}
+
+.scheme i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+
+.details {
+  color: rgba(40, 47, 53, 0.7);
+  font-size: 11px;
+  line-height: 15px;
+  letter-spacing: 0.1px;
+}
+
+.screen button:focus-visible {
+  outline: 2px solid #4c6fff;
+  outline-offset: 1px;
+}
+
+/* Stays in view at the bottom while a phone scrolls the cards. */
+.start {
+  position: sticky;
+  bottom: 0;
+  width: 320px;
+  max-width: 100%;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 1px solid rgba(71, 26, 255, 0.3);
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.16) 0%,
+      rgba(255, 255, 255, 0) 100%
+    ),
+    #471aff;
+  color: #ffffff;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: 0.14px;
+  cursor: pointer;
+  transition: background 0.1s;
+}
+
+.start:hover {
+  border: 1px solid rgba(22, 22, 23, 0.3);
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.24) 0%,
+      rgba(255, 255, 255, 0) 100%
+    ),
+    #471aff;
+}
